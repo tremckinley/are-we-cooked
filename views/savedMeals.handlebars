@@ -1,23 +1,33 @@
-<div class="d-flex justify-content-between align-items-end mb-3">
-  <div>
-    <h1 class="h4 mb-1">Meals</h1>
-    <p>My favorite meals</p>
+<div class="mb-5">
+  <div class="mb-5">
+    <h1 class="h2 fw-bold text-uppercase letter-spacing-wide mb-1">Favorites</h1>
+    <p class="text-muted mb-4">Your hand-picked top recipes</p>
     <div class="meal-grid">
       {{#each favoriteMeals}}
       {{> meal-card}}
       {{/each}}
+
       {{#unless favoriteMeals}}
-      <p>No favorite meals found.</p>
+      <div class="p-5 text-center border rounded-4 bg-white w-100">
+        <p class="mb-0 text-muted">No favorite meals yet. Star your favorites for quick access.</p>
+      </div>
       {{/unless}}
     </div>
-    <br>
-    <p class="text-muted mb-0">All Meals</p>
+  </div>
+
+  <div class="mb-5">
+    <h2 class="h3 fw-bold text-uppercase letter-spacing-wide mb-1">Saved Cookbook</h2>
+    <p class="text-muted mb-4">All your saved recipes for later</p>
     <div class="meal-grid">
       {{#each myMeals}}
       {{> meal-card}}
       {{/each}}
+
       {{#unless myMeals}}
-      <p>No recipes found.</p>
+      <div class="p-5 text-center border rounded-4 bg-white w-100">
+        <p class="mb-0 text-muted">Your cookbook is empty. Start exploring to save meals.</p>
+        <a href="/search" class="btn btn-metallic mt-3">Find Recipes</a>
+      </div>
       {{/unless}}
     </div>
   </div>

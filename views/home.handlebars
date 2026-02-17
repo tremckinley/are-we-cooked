@@ -1,25 +1,33 @@
-<div id="meal-grid-container" class="d-flex justify-content-between mb-3">
-  <div>
-    <h1 class="h4 mb-1">Meals</h1>
-    <p class="text-muted mb-0">This weeks menu</p>
-    <div class="meal-grid d-flex flex-wrap">
+<div id="meal-grid-container" class="mb-5">
+  <div class="mb-5">
+    <h1 class="h2 fw-bold text-uppercase letter-spacing-wide mb-1">This Week</h1>
+    <p class="text-muted mb-4">Your planned menu for efficiency</p>
+    <div class="meal-grid">
       {{#each thisWeekMeals}}
       {{> meal-card}}
       {{/each}}
 
       {{#unless thisWeekMeals}}
-      <p>No recipes found.</p>
+      <div class="p-5 text-center border rounded-4 bg-white w-100">
+        <p class="mb-0 text-muted">No recipes planned for this week.</p>
+        <a href="/search" class="btn btn-metallic mt-3">Find Recipes</a>
+      </div>
       {{/unless}}
     </div>
-    <br>
-    <p>My favorite meals</p>
-    <div class="meal-grid d-flex flex-wrap">
+  </div>
+
+  <div class="mb-5">
+    <h2 class="h3 fw-bold text-uppercase letter-spacing-wide mb-1">Favorites</h2>
+    <p class="text-muted mb-4">Your reliable go-to meals</p>
+    <div class="meal-grid">
       {{#each favoriteMeals}}
       {{> meal-card}}
       {{/each}}
 
       {{#unless favoriteMeals}}
-      <p>No favorite meals found.</p>
+      <div class="p-5 text-center border rounded-4 bg-white w-100">
+        <p class="mb-0 text-muted">No favorite meals yet.</p>
+      </div>
       {{/unless}}
     </div>
   </div>

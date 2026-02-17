@@ -27,6 +27,10 @@ const hbs = exphbs.create({
     json: (context) => {
       return JSON.stringify(context);
     },
+    split_lines: (text) => {
+      if (!text) return [];
+      return text.split(/\r?\n/).filter(line => line.trim().length > 0);
+    },
     // TODO: add format_amount helper
   },
 });

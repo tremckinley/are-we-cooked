@@ -1,43 +1,58 @@
-<div class="d-flex justify-content-between align-items-end mb-3">
-  <div>
-    <h1 class="h4 mb-1">Search</h1>
-    <h2 class="text-muted mb-0">Search The MealDB</h2>
-    <br>
-    <h4>Search by Category</h4>
-    <div>
-      {{#each categories}}
-      <a href="/search?category={{this}}" class="btn btn-primary m-1">{{this}}</a>
-      {{/each}}
-    </div>
-    <br>
-    <h4>Search by Area</h4>
-    <div>
-      {{#each areas}}
-      <a href="/search?area={{this}}" class="btn btn-primary m-1">{{this}}</a>
-      {{/each}}
-    </div>
-    <br>
-    <h4>Search by First Letter</h4>
-    <div>
-      {{#each firstLetters}}
-      <a href="/search?letter={{this}}" class="btn btn-primary m-1">{{this}}</a>
-      {{/each}}
-    </div>
-    {{#if searchResults}}
-    <br>
-    <h4>Search Results</h4>
-    <div class="search-results">
-      <div class="meal-grid">
-        {{#each searchResults}}
-        {{> meal-card}}
-        {{/each}}
+<div class="search-container py-4">
+  <div class="mb-5">
+    <h1 class="h2 fw-bold text-uppercase letter-spacing-wide mb-1">Discover</h1>
+    <p class="text-muted">Find your next meal with efficiency</p>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-md-4">
+      <div class="p-4 bg-white border rounded-4 shadow-sm h-100">
+        <h4 class="h6 fw-bold text-uppercase mb-3">By Category</h4>
+        <div class="d-flex flex-wrap gap-2">
+          {{#each categories}}
+          <a href="/search?category={{this}}" class="btn btn-sm btn-outline-dark">{{this}}</a>
+          {{/each}}
+        </div>
       </div>
     </div>
-    {{/if}}
-    {{#unless searchResults}}
-    <div class="search-results">
-      <p>No results found. Try searching by category, area, or first letter.</p>
+
+    <div class="col-md-4">
+      <div class="p-4 bg-white border rounded-4 shadow-sm h-100">
+        <h4 class="h6 fw-bold text-uppercase mb-3">By Area</h4>
+        <div class="d-flex flex-wrap gap-2">
+          {{#each areas}}
+          <a href="/search?area={{this}}" class="btn btn-sm btn-outline-dark">{{this}}</a>
+          {{/each}}
+        </div>
+      </div>
     </div>
-    {{/unless}}
+
+    <div class="col-md-4">
+      <div class="p-4 bg-white border rounded-4 shadow-sm h-100">
+        <h4 class="h6 fw-bold text-uppercase mb-3">By Letter</h4>
+        <div class="d-flex flex-wrap gap-2">
+          {{#each firstLetters}}
+          <a href="/search?letter={{this}}" class="btn btn-sm btn-outline-dark">{{this}}</a>
+          {{/each}}
+        </div>
+      </div>
+    </div>
   </div>
+
+  {{#if searchResults}}
+  <div class="mt-5">
+    <h3 class="h4 fw-bold text-uppercase mb-4">Results</h3>
+    <div class="meal-grid">
+      {{#each searchResults}}
+      {{> meal-card}}
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+
+  {{#unless searchResults}}
+  <div class="mt-5 p-5 text-center border rounded-4 bg-white">
+    <p class="text-muted mb-0">Select a category, area, or letter to start your search.</p>
+  </div>
+  {{/unless}}
 </div>
